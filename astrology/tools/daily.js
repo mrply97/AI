@@ -55,9 +55,10 @@ for (const [chart, tag] of [[HER,'Maria'],[HIS,'B'],[LAS,'Lasaros']])
 // 2. Mundane aspects between transiting planets (Sun..Pluto)
 const SLOW = BODIES.filter(b => b!=='Moon')
 for (let i=0;i<SLOW.length;i++) for (let j=i+1;j<SLOW.length;j++) for (const [a, nm] of ASP) {
-  const A = SLOW[i], B = SLOW[j]; let p = null
-  for (let jd = st; jd < en; jd += 0.05) { const c = Math.abs(norm(pos(A,jd)-pos(B,jd))) - a
-    if (p !== null && Math.sign(c) !== Math.sign(p) && Math.abs(c) < 1) ev.push([jd, `[Sky] ${A} ${nm} ${B}`]); p = c } }
+  const A = SLOW[i], B = SLOW[j]
+  for (const target of new Set([a, -a])) { let p = null
+    for (let jd = st; jd < en; jd += 0.02) { const c = norm(norm(pos(A,jd)-pos(B,jd)) - target)
+      if (p !== null && Math.abs(c) < 2 && ((p < 0 && c >= 0) || (p > 0 && c <= 0))) ev.push([jd, `[Sky] ${A} ${nm} ${B}`]); p = c } } }
 // 3. Ingresses and stations
 for (const k of [...BODIES]) { const s = k==='Moon'?0.01:0.05; let pv = pos(k, st-s), pd = null
   for (let jd = st; jd < en; jd += s) { const v = pos(k, jd), d = norm(v-pv)
